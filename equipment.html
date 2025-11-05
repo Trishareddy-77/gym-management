@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equipment | Gym Verse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>💪 Gym Verse</h1>
+    <ul>
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="workout.html">Workout Plans</a></li>
+      <li><a href="diet.html">Diet Plans</a></li>
+      <li><a href="attendance.html">Attendance</a></li>
+      <li><a href="equipment.html" class="active">Equipment</a></li>
+      <li><a href="payments.html">Payments</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+
+  <!-- Equipment Section -->
+  <section>
+    <h2>Equipment Management</h2>
+
+    <form>
+      <label for="equipName">Equipment Name:</label>
+      <input type="text" id="equipName" placeholder="Enter equipment name" required>
+
+      <label for="equipType">Type:</label>
+      <select id="equipType">
+        <option>Cardio</option>
+        <option>Strength</option>
+        <option>Flexibility</option>
+        <option>Free Weights</option>
+      </select>
+
+      <label for="maintDate">Maintenance Date:</label>
+      <input type="date" id="maintDate" required>
+
+      <label for="status">Availability Status:</label>
+      <select id="status">
+        <option>Available</option>
+        <option>Under Maintenance</option>
+        <option>Out of Order</option>
+      </select>
+
+      <button class="btn" type="submit">Add Equipment</button>
+    </form>
+
+    <!-- Equipment Table -->
+    <div style="margin-top: 40px;">
+      <h3>Gym Equipment List</h3>
+      <table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse: collapse;">
+        <thead style="background-color:#007bff; color:white;">
+          <tr>
+            <th>Equipment ID</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Maintenance Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody style="text-align:center;">
+          <tr>
+            <td>E101</td>
+            <td>Treadmill</td>
+            <td>Cardio</td>
+            <td>2025-11-05</td>
+            <td>Available</td>
+          </tr>
+          <tr>
+            <td>E102</td>
+            <td>Dumbbells (Set)</td>
+            <td>Strength</td>
+            <td>2025-11-10</td>
+            <td>Available</td>
+          </tr>
+          <tr>
+            <td>E103</td>
+            <td>Rowing Machine</td>
+            <td>Cardio</td>
+            <td>2025-10-25</td>
+            <td>Under Maintenance</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Gym Verse</p>
+  </footer>
+  <script>
+  document.querySelector("form").addEventListener("submit", function (e) {
+    e.preventDefault(); // Stop page reload
+
+    // Get form input values
+    const equipName = document.getElementById("equipName").value.trim();
+    const equipType = document.getElementById("equipType").value;
+    const maintDate = document.getElementById("maintDate").value;
+    const status = document.getElementById("status").value;
+
+    // Validate required fields
+    if (!equipName || !maintDate) {
+      alert("Please fill all required fields!");
+      return;
+    }
+
+    // Get table body
+    const tableBody = document.querySelector("tbody");
+
+    // Generate unique Equipment ID (based on current rows)
+    const rowCount = tableBody.rows.length + 101; // start from E101
+    const newID = "E" + rowCount;
+
+    // Create new table row
+    const newRow = document.createElement("tr");
+    newRow.innerHTML = `
+      <td>${newID}</td>
+      <td>${equipName}</td>
+      <td>${equipType}</td>
+      <td>${maintDate}</td>
+      <td>${status}</td>
+    `;
+
+    // Append new row to table
+    tableBody.appendChild(newRow);
+
+    // Reset the form
+    document.querySelector("form").reset();
+  });
+</script>
+
+</body>
+</html>

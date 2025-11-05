@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workout Plans | Gym Verse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>💪 Gym Verse</h1>
+    <ul>
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="workout.html" class="active">Workout Plans</a></li>
+      <li><a href="diet.html">Diet Plans</a></li>
+      <li><a href="attendance.html">Attendance</a></li>
+      <li><a href="equipment.html">Equipment</a></li>
+      <li><a href="payments.html">Payments</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+
+  <!-- Workout Section -->
+  <section>
+    <h2>Workout Plan Management</h2>
+    <form>
+      <label for="planName">Plan Name:</label>
+      <input type="text" id="planName" placeholder="Enter plan name" required>
+
+      <label for="goal">Goal:</label>
+      <select id="goal">
+        <option>Weight Loss</option>
+        <option>Muscle Gain</option>
+        <option>Strength</option>
+        <option>Endurance</option>
+        <option>Flexibility</option>
+      </select>
+
+      <label for="duration">Duration (weeks):</label>
+      <input type="number" id="duration" placeholder="Enter duration" required>
+
+      <label for="exercises">Exercises (comma-separated):</label>
+      <textarea id="exercises" rows="3" placeholder="e.g. Squats, Push-ups, Deadlifts" required></textarea>
+
+      <button class="btn" type="submit">Add Workout Plan</button>
+    </form>
+
+    <!-- Workout Plans Display -->
+    <div class="card-container" style="margin-top: 40px;">
+      <div class="card">
+        <h3>Fat Burner</h3>
+        <p><strong>Goal:</strong> Weight Loss</p>
+        <p><strong>Duration:</strong> 6 Weeks</p>
+        <p><strong>Exercises:</strong> Jumping Jacks, Burpees, Plank, Mountain Climbers</p>
+      </div>
+
+      <div class="card">
+        <h3>Muscle Builder</h3>
+        <p><strong>Goal:</strong> Muscle Gain</p>
+        <p><strong>Duration:</strong> 8 Weeks</p>
+        <p><strong>Exercises:</strong> Bench Press, Squats, Deadlifts, Bicep Curls</p>
+      </div>
+
+      <div class="card">
+        <h3>Core Strength</h3>
+        <p><strong>Goal:</strong> Strength</p>
+        <p><strong>Duration:</strong> 4 Weeks</p>
+        <p><strong>Exercises:</strong> Plank, Crunches, Leg Raises, Russian Twists</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Gym Verse</p>
+  </footer>
+  <script>
+  document.querySelector("form").addEventListener("submit", function (e) {
+    e.preventDefault(); // Prevent page reload
+
+    // Get form values
+    const planName = document.getElementById("planName").value.trim();
+    const goal = document.getElementById("goal").value;
+    const duration = document.getElementById("duration").value.trim();
+    const exercises = document.getElementById("exercises").value.trim();
+
+    // Validation
+    if (!planName || !duration || !exercises) {
+      alert("Please fill all required fields!");
+      return;
+    }
+
+    // Create new workout plan card
+    const newCard = document.createElement("div");
+    newCard.classList.add("card");
+    newCard.innerHTML = `
+      <h3>${planName}</h3>
+      <p><strong>Goal:</strong> ${goal}</p>
+      <p><strong>Duration:</strong> ${duration} Weeks</p>
+      <p><strong>Exercises:</strong> ${exercises}</p>
+    `;
+
+    // Append to workout plans list
+    document.querySelector(".card-container").appendChild(newCard);
+
+    // Reset form
+    document.querySelector("form").reset();
+  });
+</script>
+
+</body>
+</html>

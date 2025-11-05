@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members | Gym Verse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <h1>💪 Gym Verse</h1>
+    <ul>
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="members.html" class="active">Members</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="workout.html">Workout Plans</a></li>
+      <li><a href="diet.html">Diet Plans</a></li>
+      <li><a href="attendance.html">Attendance</a></li>
+      <li><a href="equipment.html">Equipment</a></li>
+      <li><a href="payments.html">Payments</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <h2>Members</h2>
+    <form>
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" placeholder="Enter member name">
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" placeholder="Enter age">
+
+      <label for="gender">Gender:</label>
+      <select id="gender">
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label for="contact">Contact Number:</label>
+      <input type="text" id="contact" placeholder="Enter contact number">
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter email">
+
+      <label for="membership">Membership Type:</label>
+      <select id="membership">
+        <option>Monthly</option>
+        <option>Quarterly</option>
+        <option>Yearly</option>
+      </select>
+
+      <button class="btn" type="submit">Register Member</button>
+    </form>
+    
+  </section>
+
+  <footer>
+    <p>© 2025 Gym Verse</p>
+  </footer>
+  <script>
+  document.querySelector("form").addEventListener("submit", function (e) {
+    e.preventDefault(); // Prevent page reload
+
+    // Get form data
+    const name = document.getElementById("name").value.trim();
+    const age = document.getElementById("age").value.trim();
+    const gender = document.getElementById("gender").value;
+    const contact = document.getElementById("contact").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const membership = document.getElementById("membership").value;
+
+    // Validate
+    if (!name || !age || !contact || !email) {
+      alert("Please fill all fields!");
+      return;
+    }
+
+    // Create member card
+    const memberCard = document.createElement("div");
+    memberCard.classList.add("card");
+    memberCard.innerHTML = `
+      <h3>${name}</h3>
+      <p><strong>Age:</strong> ${age}</p>
+      <p><strong>Gender:</strong> ${gender}</p>
+      <p><strong>Contact:</strong> ${contact}</p>
+      <p><strong>Email:</strong> ${email}</p>
+      <p><strong>Membership:</strong> ${membership}</p>
+    `;
+
+    // Check if card container exists, otherwise create it
+    let cardContainer = document.querySelector(".card-container");
+    if (!cardContainer) {
+      cardContainer = document.createElement("div");
+      cardContainer.classList.add("card-container");
+      cardContainer.style.marginTop = "40px";
+      document.querySelector("section").appendChild(cardContainer);
+    }
+
+    // Add new member card
+    cardContainer.appendChild(memberCard);
+
+    // Reset form
+    document.querySelector("form").reset();
+  });
+</script>
+
+</body>
+</html>

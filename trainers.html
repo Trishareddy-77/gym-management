@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trainers | Gym Verse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>💪 Gym Verse</h1>
+    <ul>
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="trainers.html" class="active">Trainers</a></li>
+      <li><a href="workout.html">Workout Plans</a></li>
+      <li><a href="diet.html">Diet Plans</a></li>
+      <li><a href="attendance.html">Attendance</a></li>
+      <li><a href="equipment.html">Equipment</a></li>
+      <li><a href="payments.html">Payments</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+
+  <!-- Trainers Section -->
+  <section>
+    <h2>Trainers Management</h2>
+    <form>
+      <label for="tname">Trainer Name:</label>
+      <input type="text" id="tname" placeholder="Enter trainer name" required>
+
+      <label for="specialization">Specialization:</label>
+      <select id="specialization">
+        <option>Cardio</option>
+        <option>Weightlifting</option>
+        <option>Yoga</option>
+        <option>Crossfit</option>
+        <option>Strength Training</option>
+      </select>
+
+      <label for="contact">Contact Number:</label>
+      <input type="text" id="contact" placeholder="Enter contact number" required>
+
+      <label for="salary">Salary:</label>
+      <input type="number" id="salary" placeholder="Enter monthly salary">
+
+      <button class="btn" type="submit">Add Trainer</button>
+    </form>
+
+    <!-- Trainer List (Sample Table) -->
+    <div class="card-container" style="margin-top: 40px;">
+      <div class="card">
+        <h3>John Carter</h3>
+        <p><strong>Specialization:</strong> Cardio</p>
+        <p><strong>Contact:</strong> 9876543210</p>
+        <p><strong>Salary:</strong> ₹35,000</p>
+      </div>
+
+      <div class="card">
+        <h3>Ananya Sharma</h3>
+        <p><strong>Specialization:</strong> Weightlifting</p>
+        <p><strong>Contact:</strong> 9123456780</p>
+        <p><strong>Salary:</strong> ₹40,000</p>
+      </div>
+
+      <div class="card">
+        <h3>Ravi Kumar</h3>
+        <p><strong>Specialization:</strong> Yoga</p>
+        <p><strong>Contact:</strong> 9988776655</p>
+        <p><strong>Salary:</strong> ₹30,000</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Gym Verse</p>
+  </footer>
+  <script>
+  document.querySelector("form").addEventListener("submit", function (e) {
+    e.preventDefault(); // Prevent page reload
+
+    // Get form values
+    const name = document.getElementById("tname").value.trim();
+    const specialization = document.getElementById("specialization").value;
+    const contact = document.getElementById("contact").value.trim();
+    const salary = document.getElementById("salary").value.trim();
+
+    // Validate input
+    if (!name || !contact || !salary) {
+      alert("Please fill in all fields!");
+      return;
+    }
+
+    // Create new trainer card
+    const newCard = document.createElement("div");
+    newCard.classList.add("card");
+    newCard.innerHTML = `
+      <h3>${name}</h3>
+      <p><strong>Specialization:</strong> ${specialization}</p>
+      <p><strong>Contact:</strong> ${contact}</p>
+      <p><strong>Salary:</strong> ₹${parseInt(salary).toLocaleString()}</p>
+    `;
+
+    // Append to trainer list
+    document.querySelector(".card-container").appendChild(newCard);
+
+    // Reset form
+    document.querySelector("form").reset();
+  });
+</script>
+
+</body>
+</html>

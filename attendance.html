@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance |  Gym Verse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>💪 Gym Verse</h1>
+    <ul>
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="workout.html">Workout Plans</a></li>
+      <li><a href="diet.html">Diet Plans</a></li>
+      <li><a href="attendance.html" class="active">Attendance</a></li>
+      <li><a href="equipment.html">Equipment</a></li>
+      <li><a href="payments.html">Payments</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+
+  <!-- Attendance Section -->
+  <section>
+    <h2>Attendance Tracking</h2>
+
+    <form>
+      <label for="memberName">Member Name:</label>
+      <input type="text" id="memberName" placeholder="Enter member name" required>
+
+      <label for="date">Date:</label>
+      <input type="date" id="date" required>
+
+      <label for="checkIn">Check-In Time:</label>
+      <input type="time" id="checkIn" required>
+
+      <label for="checkOut">Check-Out Time:</label>
+      <input type="time" id="checkOut">
+
+      <button class="btn" type="submit">Mark Attendance</button>
+    </form>
+
+    <!-- Attendance Table -->
+    <div style="margin-top: 40px;">
+      <h3>Recent Attendance Records</h3>
+      <table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse: collapse;">
+        <thead style="background-color:#007bff; color:white;">
+          <tr>
+            <th>Member ID</th>
+            <th>Member Name</th>
+            <th>Date</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+          </tr>
+        </thead>
+        <tbody style="text-align:center;">
+          <tr>
+            <td>101</td>
+            <td>John Carter</td>
+            <td>2025-11-02</td>
+            <td>07:10 AM</td>
+            <td>08:15 AM</td>
+          </tr>
+          <tr>
+            <td>102</td>
+            <td>Sarah Khan</td>
+            <td>2025-11-02</td>
+            <td>06:45 AM</td>
+            <td>08:00 AM</td>
+          </tr>
+          <tr>
+            <td>103</td>
+            <td>Ravi Patel</td>
+            <td>2025-11-01</td>
+            <td>07:30 AM</td>
+            <td>08:40 AM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Gym Verse </p>
+  </footer>
+  <script>
+  const form = document.querySelector("form");
+  const tableBody = document.querySelector("tbody");
+
+  // Load existing records
+  const attendanceRecords = JSON.parse(localStorage.getItem("attendance")) || [];
+
+  // Display saved records
+  function displayRecords() {
+    tableBody.innerHTML = "";
+    attendanceRecords.forEach((record, index) => {
+      const row = `
+        <tr>
+          <td>${index + 101}</td>
+          <td>${record.name}</td>
+          <td>${record.date}</td>
+          <td>${record.checkIn}</td>
+          <td>${record.checkOut}</td>
+        </tr>`;
+      tableBody.innerHTML += row;
+    });
+  }
+
+  displayRecords();
+
+  // Handle form submit
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("memberName").value;
+    const date = document.getElementById("date").value;
+    const checkIn = document.getElementById("checkIn").value;
+    const checkOut = document.getElementById("checkOut").value;
+
+    // Add to records
+    attendanceRecords.push({ name, date, checkIn, checkOut });
+
+    // Save to localStorage
+    localStorage.setItem("attendance", JSON.stringify(attendanceRecords));
+
+    // Refresh display
+    displayRecords();
+
+    // Reset form
+    form.reset();
+  });
+</script>
+
+</body>
+</html>

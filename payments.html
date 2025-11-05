@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payments | Gym Verse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>💪 Gym Verse</h1>
+    <ul>
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="workout.html">Workout Plans</a></li>
+      <li><a href="diet.html">Diet Plans</a></li>
+      <li><a href="attendance.html">Attendance</a></li>
+      <li><a href="equipment.html">Equipment</a></li>
+      <li><a href="payments.html" class="active">Payments</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+
+  <!-- Payments Section -->
+  <section>
+    <h2>Payment & Subscription Management</h2>
+
+    <form>
+      <label for="memberId">Member ID:</label>
+      <input type="text" id="memberId" placeholder="Enter member ID" required>
+
+      <label for="memberName">Member Name:</label>
+      <input type="text" id="memberName" placeholder="Enter member name" required>
+
+      <label for="amount">Amount (₹):</label>
+      <input type="number" id="amount" placeholder="Enter amount" required>
+
+      <label for="paymentDate">Payment Date:</label>
+      <input type="date" id="paymentDate" required>
+
+      <label for="mode">Payment Mode:</label>
+      <select id="mode">
+        <option>UPI</option>
+        <option>Card</option>
+        <option>Cash</option>
+        <option>Net Banking</option>
+      </select>
+
+      <label for="nextDue">Next Due Date:</label>
+      <input type="date" id="nextDue" required>
+
+      <button class="btn" type="submit">Add Payment Record</button>
+    </form>
+
+    <!-- Payment Table -->
+    <div style="margin-top: 40px;">
+      <h3>Recent Payments</h3>
+      <table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse: collapse;">
+        <thead style="background-color:#007bff; color:white;">
+          <tr>
+            <th>Payment ID</th>
+            <th>Member ID</th>
+            <th>Name</th>
+            <th>Amount (₹)</th>
+            <th>Payment Date</th>
+            <th>Mode</th>
+            <th>Next Due Date</th>
+          </tr>
+        </thead>
+        <tbody style="text-align:center;">
+          <tr>
+            <td>P001</td>
+            <td>101</td>
+            <td>John Carter</td>
+            <td>1500</td>
+            <td>2025-11-01</td>
+            <td>UPI</td>
+            <td>2025-12-01</td>
+          </tr>
+          <tr>
+            <td>P002</td>
+            <td>102</td>
+            <td>Sarah Khan</td>
+            <td>4500</td>
+            <td>2025-10-25</td>
+            <td>Card</td>
+            <td>2026-01-25</td>
+          </tr>
+          <tr>
+            <td>P003</td>
+            <td>103</td>
+            <td>Ravi Patel</td>
+            <td>1200</td>
+            <td>2025-11-02</td>
+            <td>Cash</td>
+            <td>2025-12-02</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Gym Verse </p>
+  </footer>
+  <script>
+  document.querySelector("form").addEventListener("submit", function (e) {
+    e.preventDefault(); // Prevent form from reloading the page
+
+    // Get all form inputs
+    const memberId = document.getElementById("memberId").value.trim();
+    const memberName = document.getElementById("memberName").value.trim();
+    const amount = document.getElementById("amount").value.trim();
+    const paymentDate = document.getElementById("paymentDate").value;
+    const mode = document.getElementById("mode").value;
+    const nextDue = document.getElementById("nextDue").value;
+
+    // Validate fields
+    if (!memberId || !memberName || !amount || !paymentDate || !nextDue) {
+      alert("Please fill all required fields!");
+      return;
+    }
+
+    // Get table body
+    const tableBody = document.querySelector("tbody");
+
+    // Generate new Payment ID
+    const newIdNum = tableBody.rows.length + 1;
+    const paymentId = "P" + newIdNum.toString().padStart(3, "0");
+
+    // Create new table row
+    const newRow = document.createElement("tr");
+    newRow.innerHTML = `
+      <td>${paymentId}</td>
+      <td>${memberId}</td>
+      <td>${memberName}</td>
+      <td>${amount}</td>
+      <td>${paymentDate}</td>
+      <td>${mode}</td>
+      <td>${nextDue}</td>
+    `;
+
+    // Add row to table
+    tableBody.appendChild(newRow);
+
+    // Reset form
+    document.querySelector("form").reset();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diet Plans | Gym Verse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>💪 Gym Verse</h1>
+    <ul>
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="workout.html">Workout Plans</a></li>
+      <li><a href="diet.html" class="active">Diet Plans</a></li>
+      <li><a href="attendance.html">Attendance</a></li>
+      <li><a href="equipment.html">Equipment</a></li>
+      <li><a href="payments.html">Payments</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+
+  <!-- Diet Section -->
+  <section>
+    <h2>Diet Plan Management</h2>
+    <form>
+      <label for="dietName">Diet Plan Name:</label>
+      <input type="text" id="dietName" placeholder="Enter diet plan name" required>
+
+      <label for="goal">Goal:</label>
+      <select id="goal">
+        <option>Weight Loss</option>
+        <option>Muscle Gain</option>
+        <option>Balanced Nutrition</option>
+        <option>Keto</option>
+        <option>Vegan</option>
+      </select>
+
+      <label for="meals">Meals (comma-separated):</label>
+      <textarea id="meals" rows="3" placeholder="e.g. Oats, Chicken, Salad, Smoothie" required></textarea>
+
+      <label for="calories">Total Calories:</label>
+      <input type="number" id="calories" placeholder="e.g. 1800" required>
+
+      <button class="btn" type="submit">Add Diet Plan</button>
+    </form>
+
+    <!-- Diet Plans Display -->
+    <div class="card-container" style="margin-top: 40px;">
+      <div class="card">
+        <h3>Weight Loss Diet</h3>
+        <p><strong>Goal:</strong> Weight Loss</p>
+        <p><strong>Calories:</strong> 1500 kcal/day</p>
+        <p><strong>Meals:</strong> Oats, Green Salad, Grilled Chicken, Smoothie</p>
+      </div>
+
+      <div class="card">
+        <h3>Muscle Gain Diet</h3>
+        <p><strong>Goal:</strong> Muscle Gain</p>
+        <p><strong>Calories:</strong> 2500 kcal/day</p>
+        <p><strong>Meals:</strong> Eggs, Rice, Chicken, Whey Protein Shake</p>
+      </div>
+
+      <div class="card">
+        <h3>Vegan Balanced Diet</h3>
+        <p><strong>Goal:</strong> Balanced Nutrition</p>
+        <p><strong>Calories:</strong> 1800 kcal/day</p>
+        <p><strong>Meals:</strong> Tofu, Quinoa, Vegetables, Nuts</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Gym Verse</p>
+  </footer>
+  <script>
+  document.querySelector("form").addEventListener("submit", function (e) {
+    e.preventDefault(); // Stop form from reloading the page
+
+    // Get input values
+    const dietName = document.getElementById("dietName").value.trim();
+    const goal = document.getElementById("goal").value;
+    const meals = document.getElementById("meals").value.trim();
+    const calories = document.getElementById("calories").value.trim();
+
+    // Validate inputs
+    if (!dietName || !meals || !calories) {
+      alert("Please fill all required fields!");
+      return;
+    }
+
+    // Create a new diet card
+    const newCard = document.createElement("div");
+    newCard.classList.add("card");
+    newCard.innerHTML = `
+      <h3>${dietName}</h3>
+      <p><strong>Goal:</strong> ${goal}</p>
+      <p><strong>Calories:</strong> ${calories} kcal/day</p>
+      <p><strong>Meals:</strong> ${meals}</p>
+    `;
+
+    // Append card to the container
+    document.querySelector(".card-container").appendChild(newCard);
+
+    // Reset the form
+    document.querySelector("form").reset();
+  });
+</script>
+
+</body>
+</html>
